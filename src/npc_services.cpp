@@ -7,7 +7,9 @@
 
 #include "npc_services.h"
 #include "Chat.h"
+#if __has_include("SpellHistory.h")
 #include "SpellHistory.h"
+#endif
 
 bool NpcServices::OnGossipHello(Player* player, Creature* creature)
 {
@@ -75,7 +77,7 @@ bool NpcServices::OnGossipSelect(Player* player, Creature* /*creature*/, uint32 
                 }
             }
 
-           ChatHandler(player->GetSession()).SendNotification("|cffFFFF00NPC SERVICES: |cffFFFFFFInstances successfully reset!");
+            ChatHandler(player->GetSession()).SendNotification("|cffFFFF00NPC SERVICES: |cffFFFFFFInstances successfully reset!");
             player->CastSpell(player, 59908);
             return true;
             break;
@@ -89,7 +91,11 @@ bool NpcServices::OnGossipSelect(Player* player, Creature* /*creature*/, uint32 
                 return false;
             }
 
+#if __has_include("SpellHistory.h")
             player->GetSpellHistory()->ResetAllCooldowns();
+#else
+            player->RemoveAllSpellCooldown();
+#endif
             ChatHandler(player->GetSession()).SendNotification("|cffFFFF00NPC SERVICES: |cffFFFFFFCooldowns successfully reset!");
             player->CastSpell(player, 31726);
             break;
